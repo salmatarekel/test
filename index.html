@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meine erste Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #f4f1ea;
+            --ink: #1a1a1a;
+            --accent: #c8553d;
+            --muted: #6b6660;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Grain texture */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 1;
+            mix-blend-mode: multiply;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        nav {
+            padding: 2rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        nav .logo {
+            font-family: 'Fraunces', serif;
+            font-size: 1.4rem;
+            font-weight: 500;
+            font-style: italic;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        nav .links {
+            display: flex;
+            gap: 2.5rem;
+            color: var(--muted);
+        }
+
+        nav .links span {
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        nav .links span:hover {
+            color: var(--accent);
+        }
+
+        .hero {
+            padding: 6rem 0 4rem;
+            position: relative;
+        }
+
+        .hero-label {
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.2s forwards;
+        }
+
+        h1 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(3rem, 9vw, 7.5rem);
+            line-height: 0.95;
+            font-weight: 400;
+            letter-spacing: -0.03em;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeUp 1s ease 0.4s forwards;
+        }
+
+        h1 em {
+            font-style: italic;
+            color: var(--accent);
+            font-weight: 300;
+        }
+
+        .hero-text {
+            max-width: 540px;
+            font-size: 1.15rem;
+            color: var(--muted);
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeUp 1s ease 0.6s forwards;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 1s ease 0.8s forwards;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            font-family: inherit;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--ink);
+            color: var(--bg);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--ink);
+            border: 1px solid var(--ink);
+        }
+
+        .btn-secondary:hover {
+            background: var(--ink);
+            color: var(--bg);
+        }
+
+        .decorative-circle {
+            position: absolute;
+            top: 10%;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            opacity: 0.25;
+            z-index: 0;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .features {
+            padding: 6rem 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 3rem;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .feature {
+            opacity: 0;
+            animation: fadeUp 1s ease forwards;
+        }
+
+        .feature:nth-child(1) { animation-delay: 1s; }
+        .feature:nth-child(2) { animation-delay: 1.15s; }
+        .feature:nth-child(3) { animation-delay: 1.3s; }
+
+        .feature-num {
+            font-family: 'Fraunces', serif;
+            font-size: 0.9rem;
+            font-style: italic;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .feature h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        footer {
+            padding: 3rem 0;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        footer em {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            color: var(--ink);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-30px) scale(1.05); }
+        }
+
+        @media (max-width: 600px) {
+            nav .links { display: none; }
+            .hero { padding: 3rem 0 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <div class="logo">Salma</div>
+            <div class="links">
+                <span>Über</span>
+                <span>Projekte</span>
+                <span>Kontakt</span>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="decorative-circle"></div>
+            <div class="hero-label">— Meine erste Website</div>
+            <h1>Hallo, ich bin <em>Salma</em>.<br>Das ist mein Anfang.</h1>
+            <p class="hero-text">
+                Eine kleine Test-Seite, gebaut Schritt für Schritt. Wenn du das hier lesen kannst, hat alles funktioniert.
+            </p>
+            <div class="button-row">
+                <a href="#" class="btn btn-primary">Mehr erfahren</a>
+                <a href="#" class="btn btn-secondary">Kontakt</a>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature">
+                <div class="feature-num">I.</div>
+                <h3>Einfach</h3>
+                <p>Eine HTML-Datei reicht. Kein Server, keine Datenbank, keine Komplikationen.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-num">II.</div>
+                <h3>Schön</h3>
+                <p>Gute Typografie und ein paar durchdachte Details machen viel aus.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-num">III.</div>
+                <h3>Deins</h3>
+                <p>Du kannst jeden Text, jede Farbe, jede Form anpassen. Alles steht offen.</p>
+            </div>
+        </section>
+
+        <footer>
+            Gebaut mit <em>Geduld</em> · 2026
+        </footer>
+    </div>
+</body>
+</html>
